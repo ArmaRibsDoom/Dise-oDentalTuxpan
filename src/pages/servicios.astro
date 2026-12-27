@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import TarjetaServicio from '../components/TarjetaServicio.astro';
+import { servicios } from '../data/servicios';
+---
+
+<Base titulo="Servicios y costos" descripcion="Servicios dentales y costos de Diseño Dental en Tuxpan: Invisalign, brackets, carillas, limpieza y más.">
+  <section class="contenedor py-10 md:py-14">
+    <h1 class="text-3xl font-extrabold md:text-4xl">Servicios y costos</h1>
+    <p class="mt-4 max-w-2xl text-lg">El costo final depende de tu caso y se confirma en la valoración.</p>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {servicios.map(({ destacado, ...s }) => <TarjetaServicio {...s} />)}
+    </ul>
+    <div class="mt-10">
+      <h2 class="text-2xl font-bold">¿No sabes cuál necesitas?</h2>
+      <p class="mt-2">Agenda una valoración y lo vemos contigo.</p>
+      <a href="/agendar/" class="boton mt-4 bg-marino text-white hover:bg-noche">Agenda tu valoración</a>
+    </div>
+  </section>
+</Base>

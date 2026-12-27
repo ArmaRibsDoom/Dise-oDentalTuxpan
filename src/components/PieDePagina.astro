@@ -1,0 +1,17 @@
+---
+import { consultorio, enlaceWhatsapp } from '../data/consultorio';
+---
+
+<footer class="bg-noche pb-24 text-white/80 md:pb-0">
+  <div class="contenedor flex flex-col gap-6 py-10 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="text-lg font-bold text-white">{consultorio.nombre}</p>
+      <p>{consultorio.direccion || consultorio.ciudad}</p>
+    </div>
+    <ul class="flex flex-wrap gap-x-6 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-white">
+      {enlaceWhatsapp && <li><a href={enlaceWhatsapp}>WhatsApp</a></li>}
+      <li><a href={consultorio.instagram}>Instagram</a></li>
+      <li><a href="/privacidad/">Aviso de privacidad</a></li>
+    </ul>
+  </div>
+</footer>

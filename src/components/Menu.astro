@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { consultorio } from '../data/consultorio';
+
+const enlaces = [
+  { href: '/', texto: 'Inicio' },
+  { href: '/nosotros/', texto: 'Nosotros' },
+  { href: '/servicios/', texto: 'Servicios' },
+];
+const actual = Astro.url.pathname.replace(/\/?$/, '/');
+const marca = (href: string) => (actual === href ? 'page' : undefined);
+---
+
+<header class="border-b border-marino/10 bg-white">
+  <div class="contenedor flex h-16 items-center justify-between">
+    <a href="/" class="flex items-center gap-3">
+      <Image src={logo} alt="" width={132} height={132} class="size-11 rounded-full" loading="eager" />
+      <span class="leading-tight">
+        <strong class="block text-marino">{consultorio.nombre}</strong>
+        <span class="text-xs">{consultorio.lema}</span>
+      </span>
+    </a>
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Principal">
+      {
+        enlaces.map((e) => (
+          <a
+            href={e.href}
+            aria-current={marca(e.href)}
+            class="font-medium decoration-dorado decoration-2 underline-offset-8 hover:text-marino aria-[current]:text-marino aria-[current]:underline"
+          >
+            {e.texto}
+          </a>
+        ))
+      }
+      <a href="/agendar/" class="boton bg-marino text-white hover:bg-noche">Agendar cita</a>
+    </nav>
+  </div>
+</header>
+
+{/* En celular el menú vive abajo, al alcance del pulgar, con "Agendar" siempre visible. */}
+<nav
+  class="fixed inset-x-0 bottom-0 z-10 border-t border-marino/10 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+  aria-label="Principal"
+>
+  <div class="flex items-center justify-between gap-1 px-3 py-2">
+    {
+      enlaces.map((e) => (
+        <a
+          href={e.href}
+          aria-current={marca(e.href)}
+          class="flex min-h-12 items-center px-1.5 text-sm font-medium decoration-dorado decoration-2 underline-offset-8 aria-[current]:font-bold aria-[current]:text-marino aria-[current]:underline"
+        >
+          {e.texto}
+        </a>
+      ))
+    }
+    <a href="/agendar/" aria-current={marca('/agendar/')} class="boton bg-marino px-4 text-sm text-white">Agendar</a>
+  </div>
+</nav>

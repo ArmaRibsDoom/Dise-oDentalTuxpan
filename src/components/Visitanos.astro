@@ -1,0 +1,32 @@
+---
+import { consultorio, enlaceWhatsapp } from '../data/consultorio';
+const { direccion, ciudad, mapa, horarios, instagram } = consultorio;
+---
+
+<section class="contenedor py-14">
+  <h2 class="text-2xl font-bold">Visítanos</h2>
+  <div class="mt-5 grid gap-6 md:grid-cols-2">
+    <div>
+      <p class="text-lg">{direccion ? `${direccion}, ${ciudad}` : ciudad}</p>
+      {mapa && <a href={mapa} class="mt-2 inline-flex min-h-11 items-center font-semibold text-marino underline underline-offset-4">Cómo llegar</a>}
+      {
+        horarios.length > 0 && (
+          <dl class="mt-4 max-w-sm">
+            {horarios.map((h) => (
+              <div class="flex justify-between gap-4 border-b border-marino/10 py-2">
+                <dt>{h.dias}</dt>
+                <dd class="font-semibold text-marino">{h.horas}</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+    </div>
+    <div>
+      <p>¿Tienes una duda antes de venir?</p>
+      <a href={enlaceWhatsapp || instagram} class="boton mt-3 border-2 border-marino text-marino hover:bg-marino hover:text-white">
+        {enlaceWhatsapp ? 'Escríbenos por WhatsApp' : 'Escríbenos por Instagram'}
+      </a>
+    </div>
+  </div>
+</section>

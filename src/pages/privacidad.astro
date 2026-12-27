@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { consultorio } from '../data/consultorio';
+const { nombre, responsable, direccion, ciudad, correo } = consultorio;
+---
+
+{/* Borrador: el consultorio debe revisarlo antes de publicar. */}
+<Base titulo="Aviso de privacidad" descripcion="Cómo usa Diseño Dental los datos personales de sus pacientes.">
+  <article class="contenedor max-w-3xl py-10 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_p]:mt-3">
+    <h1 class="text-3xl font-extrabold">Aviso de privacidad</h1>
+    <h2>Quién es responsable de tus datos</h2>
+    <p>{responsable ? `${responsable} (${nombre})` : nombre}, con domicilio en {direccion ? `${direccion}, ${ciudad}` : ciudad}.</p>
+    <h2>Qué datos pedimos y para qué</h2>
+    <p>Al agendar pedimos los datos de contacto que aparecen en el formulario, como tu nombre y correo. Los usamos para apartar, confirmar o cambiar tu cita.</p>
+    <p>No escribas información sobre tu salud en el formulario. Eso se platica en el consultorio.</p>
+    <h2>Con qué servicio se guardan</h2>
+    <p>Las reservas se hacen con Google Calendar, así que tus datos también pasan por los servidores de Google. Este sitio no guarda tus datos.</p>
+    <h2>Tus derechos</h2>
+    <p>
+      Puedes pedir acceso, corrección o eliminación de tus datos, u oponerte a su uso
+      {correo ? <> escribiendo a <a href={`mailto:${correo}`} class="font-semibold text-marino underline">{correo}</a>.</> : <> directamente con el consultorio.</>}
+    </p>
+    <h2>Cambios a este aviso</h2>
+    <p>Si este aviso cambia, publicaremos la nueva versión en esta página.</p>
+  </article>
+</Base>

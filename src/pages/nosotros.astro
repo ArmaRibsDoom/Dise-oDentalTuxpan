@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import sillon from '../assets/sillon.jpg';
+import { equipo } from '../data/equipo';
+---
+
+<Base titulo="Quiénes somos" descripcion="Conoce al equipo y el consultorio de Diseño Dental en Tuxpan, Veracruz.">
+  <section class="contenedor py-10 md:py-14">
+    <h1 class="text-3xl font-extrabold md:text-4xl">Quiénes somos</h1>
+    <p class="mt-4 max-w-2xl text-lg">
+      Somos un consultorio de odontología estética y ortodoncia en Tuxpan, Veracruz. Escuchamos qué te gustaría mejorar, revisamos tu caso y te explicamos las opciones antes de empezar.
+    </p>
+  </section>
+
+  <section class="contenedor pb-14">
+    <h2 class="text-2xl font-bold">El equipo</h2>
+    <ul class="mt-6 grid gap-6 sm:grid-cols-2">
+      {
+        equipo.map((p) => (
+          <li>
+            <Image src={p.foto} alt={p.nombre || 'Integrante del equipo de Diseño Dental'} class="aspect-square w-full rounded-2xl object-cover object-top" />
+            {p.nombre && <h3 class="mt-3 text-lg font-bold">{p.nombre}</h3>}
+            {p.especialidad && <p>{p.especialidad}</p>}
+            {p.cedula && <p class="text-sm">Cédula profesional {p.cedula}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="bg-niebla">
+    <div class="contenedor grid items-center gap-6 py-12 md:grid-cols-2 md:gap-12">
+      <Image src={sillon} alt="Sillón dental con el logotipo de Diseño Dental" class="w-full rounded-2xl" />
+      <div>
+        <h2 class="text-2xl font-bold">El consultorio</h2>
+        <p class="mt-3">Ven a conocernos. En tu primera cita resolvemos tus dudas y armamos un plan para ti.</p>
+        <a href="/agendar/" class="boton mt-5 bg-marino text-white hover:bg-noche">Agenda tu valoración</a>
+      </div>
+    </div>
+  </section>
+</Base>

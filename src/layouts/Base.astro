@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+import Menu from '../components/Menu.astro';
+import PieDePagina from '../components/PieDePagina.astro';
+import { consultorio } from '../data/consultorio';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+}
+const { titulo, descripcion } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{`${titulo} | ${consultorio.nombre} Tuxpan`}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#292e66" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+  </head>
+  <body>
+    <Menu />
+    <main><slot /></main>
+    <PieDePagina />
+  </body>
+</html>
