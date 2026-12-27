@@ -12,7 +12,7 @@ const destacados = servicios.filter((s) => s.destacado);
 
 <Base titulo="Ortodoncia y diseño de sonrisa" descripcion="Invisalign, brackets, carillas y diseño de sonrisa en Tuxpan, Veracruz. Agenda tu valoración en línea.">
   <section class="bg-marino text-white [--desde:0px] [--hasta:75svh] [--tiempo:scroll(root)] fija:h-[180svh]">
-    <div class="flex flex-col justify-between gap-6 overflow-clip pt-8 pb-20 md:pt-12 md:pb-6 fija:sticky fija:top-16 fija:h-[calc(100svh-4rem)]">
+    <div class="flex flex-col justify-between max-md:justify-evenly gap-6 overflow-clip pt-8 pb-20 md:pt-12 md:pb-6 fija:sticky fija:top-16 fija:h-[calc(100svh-4rem)]">
       <div class="contenedor text-center">
         <h1 class="text-[clamp(2.5rem,min(7vw,10svh),5.5rem)] leading-[1.02] font-bold text-white">Ortodoncia y diseño de sonrisa</h1>
         <p class="mt-5 text-lg md:text-2xl">Invisalign, brackets y carillas en Tuxpan.</p>
@@ -32,7 +32,7 @@ const destacados = servicios.filter((s) => s.destacado);
     <ul>
       {
         destacados.map((s, i) => (
-          <li class:list={['flex flex-col justify-between gap-10 overflow-clip rounded-t-[2rem] [--desde:entry_55%] [--hasta:entry_135%] [--tiempo:--panel] [view-timeline:--panel] fija:sticky fija:top-16 fija:h-[calc(100svh-4rem)] fija:not-last:mb-[45svh] pt-12 pb-24 md:pt-20 md:pb-14', fondos[i % fondos.length]]}>
+          <li class:list={['flex flex-col justify-between max-md:justify-evenly gap-10 overflow-clip rounded-t-[2rem] [--desde:entry_55%] [--hasta:entry_135%] max-md:[--desde:entry_80%] max-md:[--hasta:entry_145%] max-md:[--inicio:75%] [--tiempo:--panel] [view-timeline:--panel] fija:sticky fija:top-16 fija:h-[calc(100svh-4rem)] fija:not-last:mb-[45svh] pt-12 pb-24 md:pt-20 md:pb-14', fondos[i % fondos.length]]}>
             <div class="contenedor text-center">
               <h3 class="text-4xl font-bold tracking-tight text-inherit md:text-7xl">{s.nombre}</h3>
               <p class="mx-auto mt-4 max-w-xl text-lg md:text-xl">{s.descripcion}</p>
@@ -48,7 +48,7 @@ const destacados = servicios.filter((s) => s.destacado);
   <section class="contenedor py-20 text-center md:py-32">
     <a href="/servicios/" class="boton bg-marino text-white hover:bg-noche">Todos los servicios y costos</a>
     <div class="mt-20 grid items-center gap-8 text-left md:mt-32 md:grid-cols-2 md:gap-14">
-      <Image src={congreso} alt="Parte del equipo de Diseño Dental durante su viaje a un congreso en Dubái" class="crece w-full rounded-2xl" />
+      <Image src={congreso} alt="Parte del equipo de Diseño Dental durante su viaje a un congreso en Dubái" class="crece w-full max-md:anima:[animation-range:cover_12%_cover_48%] rounded-2xl" />
       <div class="aparece">
         <h2 class="text-3xl font-bold md:text-4xl">Seguimos aprendiendo para atenderte mejor</h2>
         <p class="mt-4 text-lg">Asistimos a congresos y te explicamos cada tratamiento con palabras claras.</p>

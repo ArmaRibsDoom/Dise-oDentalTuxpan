@@ -114,8 +114,9 @@
   animation-range: var(--desde) var(--hasta);
 }
 
+/* En celular empieza más arriba para que no la tape el menú de abajo. */
 @utility aparece {
-  @apply anima:animate-aparecer anima:[animation-timeline:view()] anima:[animation-range:entry_0px_entry_220px];
+  @apply anima:animate-aparecer anima:[animation-timeline:view()] anima:[animation-range:entry_0px_entry_220px] max-md:anima:[animation-range:cover_12%_cover_38%];
 }
 
 @utility crece {

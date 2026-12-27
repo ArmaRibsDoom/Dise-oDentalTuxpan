@@ -64,7 +64,7 @@ const carillas = tratamiento === 'Carillas';
     carillas &&
       dientes.filter(({ i }) => i < 3).map(({ lugar, forma, i }) => (
         <g transform={lugar}>
-          <path class="fill-white anima:animate-colocar anima:en-escena" style={`--desde:entry ${55 + i * 15}%;--hasta:entry ${100 + i * 15}%`} d={forma} />
+          <path class="fill-white anima:animate-colocar anima:en-escena" style={`--desde:entry calc(var(--inicio, 55%) + ${i * 15}%);--hasta:entry calc(var(--inicio, 55%) + ${45 + i * 15}%)`} d={forma} />
         </g>
       ))
   }
