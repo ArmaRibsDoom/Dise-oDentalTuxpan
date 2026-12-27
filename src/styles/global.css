@@ -10,6 +10,76 @@
   --color-arena: #ecd9ae;
   --color-niebla: #f1f3f9;
   --color-tinta: #3f4466;
+
+  --animate-alinear: alinear ease-in-out both;
+  --animate-trazar: trazar linear both;
+  --animate-colocar: colocar ease-out both;
+  --animate-retirar: retirar ease-in-out both;
+  --animate-revisar: revisar ease-in-out both;
+  --animate-encender: encender linear both;
+  --animate-aparecer: aparecer ease-out both;
+  --animate-crecer: crecer ease-out both;
+
+  @keyframes alinear {
+    from {
+      transform: translate(var(--x), var(--y)) rotate(var(--g));
+    }
+  }
+  @keyframes trazar {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes colocar {
+    from {
+      transform: translateY(170px);
+      opacity: 0;
+    }
+  }
+  @keyframes retirar {
+    from {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes revisar {
+    from {
+      transform: translateX(-230px);
+    }
+  }
+  @keyframes encender {
+    from {
+      opacity: 0.15;
+    }
+  }
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+  }
+  @keyframes crecer {
+    from {
+      transform: scale(0.8);
+    }
+  }
+}
+
+/* anima: solo con animaciones por scroll disponibles y sin "reducir movimiento". Si no, todo queda quieto y terminado.
+   fija: además, la pantalla tiene altura para que la escena quepa completa. */
+@custom-variant anima {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      @slot;
+    }
+  }
+}
+@custom-variant fija {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 640px) {
+    @supports (animation-timeline: view()) {
+      @slot;
+    }
+  }
 }
 
 @layer base {
@@ -21,6 +91,10 @@
   h3 {
     @apply text-balance text-marino;
   }
+  h1,
+  h2 {
+    @apply tracking-tight;
+  }
   :focus-visible {
     @apply outline-3 outline-offset-2 outline-dorado;
   }
@@ -31,10 +105,26 @@
 }
 
 @utility boton {
-  @apply inline-flex min-h-12 items-center justify-center rounded-full px-6 font-semibold transition-colors;
+  @apply inline-flex min-h-12 items-center justify-center rounded-full px-6 font-semibold transition duration-300 active:scale-95;
 }
 
-/* Franjas alternadas, como las portadas de su Instagram. */
-@utility franja {
-  @apply block w-fit px-4 py-2 font-extrabold uppercase leading-tight;
+/* Avanza con el scroll de su escena, que define --tiempo, --desde y --hasta. */
+@utility en-escena {
+  animation-timeline: var(--tiempo);
+  animation-range: var(--desde) var(--hasta);
+}
+
+@utility aparece {
+  @apply anima:animate-aparecer anima:[animation-timeline:view()] anima:[animation-range:entry_0px_entry_220px];
+}
+
+@utility crece {
+  @apply anima:animate-crecer anima:[animation-timeline:view()] anima:[animation-range:entry_0%_cover_45%];
+}
+
+/* Fundido entre páginas. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }

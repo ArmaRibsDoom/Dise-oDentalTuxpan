@@ -1,6 +1,7 @@
 // Servicios y costos. Para agregar uno, copia un bloque { ... } y cámbialo.
 // precio: escribe el texto tal como quieres que se lea ('$500' o 'Desde $1,200').
 //         Si lo dejas en '', el sitio muestra "Consultar precio".
+// nombre: si lo cambias, cámbialo también en src/components/Dientes.astro para conservar su dibujo.
 // destacado: true lo muestra también en la página de inicio.
 export const servicios = [
   {
@@ -51,4 +52,12 @@ export const servicios = [
     precio: '',
     destacado: false,
   },
+];
+
+// Colores que se alternan en los fondos de los servicios. En los oscuros el dibujo va en dorado para que se vea sobre los dientes.
+export const fondos = [
+  'bg-marino text-white [&_svg]:text-dorado',
+  'bg-arena text-marino',
+  'bg-noche text-white [&_svg]:text-dorado',
+  'bg-dorado text-marino',
 ];

@@ -1,11 +1,15 @@
 ---
 import type { servicios } from '../data/servicios';
-type Props = Omit<(typeof servicios)[number], 'destacado'>;
-const { nombre, descripcion, precio } = Astro.props;
+import Dientes from './Dientes.astro';
+type Props = Omit<(typeof servicios)[number], 'destacado'> & { fondo: string };
+const { nombre, descripcion, precio, fondo } = Astro.props;
 ---
 
-<li class="flex flex-col rounded-2xl bg-niebla p-5">
-  <h3 class="text-lg font-bold">{nombre}</h3>
-  <p class="mt-1 grow">{descripcion}</p>
-  <p class="mt-4 border-t-2 border-dorado pt-3 font-bold text-marino">{precio || 'Consultar precio'}</p>
+<li class:list={['crece flex flex-col justify-between gap-8 overflow-clip rounded-[2rem] pt-10 [--desde:entry_50%] [--hasta:cover_55%] [--tiempo:--panel] [view-timeline:--panel]', fondo]}>
+  <div class="px-6 text-center">
+    <h2 class="text-3xl font-bold text-inherit md:text-4xl">{nombre}</h2>
+    <p class="mx-auto mt-3 max-w-sm text-lg">{descripcion}</p>
+    <p class="mt-3 font-bold">{precio || 'Consultar precio'}</p>
+  </div>
+  <Dientes tratamiento={nombre} cerca />
 </li>

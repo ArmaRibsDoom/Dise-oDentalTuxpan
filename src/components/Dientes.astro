@@ -1,0 +1,95 @@
+---
+// Fila de dientes dibujada. `tratamiento` es el nombre del servicio; si no tiene dibujo propio, salen solo los dientes.
+interface Props {
+  tratamiento?: string;
+  chuecos?: boolean;
+  cerca?: boolean; // acercamiento a los dientes del centro, para espacios chicos
+}
+const { tratamiento, chuecos = false, cerca = false } = Astro.props;
+
+const curva = (x: number) => 70 * (1 - (x / 500) ** 2);
+const mitad = [
+  // ancho, alto y desacomodo inicial (x, y, giro), del centro hacia afuera
+  { w: 112, h: 160, izq: [10, 16, -11], der: [-8, -20, 9] },
+  { w: 84, h: 132, izq: [12, -30, 15], der: [6, 24, -17] },
+  { w: 88, h: 140, izq: [-8, 26, -13], der: [10, -28, 14] },
+  { w: 84, h: 120, izq: [6, -18, 10], der: [-10, 20, -12] },
+  { w: 78, h: 110, izq: [-6, 14, -9], der: [8, -14, 11] },
+];
+const silueta = (w: number, h: number) => {
+  const a = w * 0.42, b = w / 2, t = -h / 2, f = h / 2;
+  return `M${-a} ${t + 24}Q${-a} ${t} 0 ${t}Q${a} ${t} ${a} ${t + 24}C${a + 3} 0 ${b} ${h * 0.2} ${b} ${f - 22}Q${b} ${f} ${b - 20} ${f}Q0 ${f + 6} ${20 - b} ${f}Q${-b} ${f} ${-b} ${f - 22}C${-b} ${h * 0.2} ${-a - 3} 0 ${-a} ${t + 24}Z`;
+};
+let borde = 3;
+const dientes = mitad.flatMap(({ w, h, izq, der }, i) => {
+  const x = borde + w / 2;
+  borde += w + 6;
+  return [{ x: -x, d: izq }, { x, d: der }].map((l) => ({
+    ...l,
+    i,
+    forma: silueta(w, h),
+    lugar: `translate(${l.x} ${curva(l.x)}) rotate(${(Math.atan((-140 * l.x) / 250000) * 180) / Math.PI})`,
+  }));
+});
+const RETIRAR = 'opacity-0 anima:animate-retirar anima:en-escena';
+const brackets = chuecos || tratamiento === 'Brackets';
+const central = dientes[1]; // el que se trata en los dibujos de un solo diente
+const carillas = tratamiento === 'Carillas';
+---
+
+<svg viewBox={cerca ? '-210 -40 420 230' : '-500 -110 1000 300'}
+  class:list={['block', cerca ? 'w-full' : 'relative left-1/2 w-[max(44rem,min(100%,115svh))] max-w-none -translate-x-1/2']}
+  aria-hidden="true">
+  {
+    dientes.map(({ lugar, forma, d }, n) => (
+      <g transform={lugar}>
+        {tratamiento === 'Extracciones' && n === 1 && <path d={forma} fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="8 8" />}
+        <g class:list={[chuecos && 'anima:animate-alinear anima:en-escena', tratamiento === 'Extracciones' && n === 1 && RETIRAR, tratamiento === 'Extracciones' && n === 1 && 'translate-y-[110px]']} style={chuecos ? `--x:${d[0]}px;--y:${d[1]}px;--g:${d[2]}deg` : undefined}>
+          <path d={forma} class={carillas ? 'fill-dorado' : 'fill-white'} />
+          {brackets && <rect x="-12" y="-12" width="24" height="24" rx="5" fill="currentColor" />}
+        </g>
+      </g>
+    ))
+  }
+  {brackets && <path class="fill-none stroke-current anima:animate-trazar anima:en-escena" stroke-linecap="round" stroke-dasharray="1" pathLength="1" d="M-480 5.5Q0 134.5 480 5.5" stroke-width="6" />}
+  {tratamiento === 'Diseño de sonrisa' && <path class="fill-none stroke-current anima:animate-trazar anima:en-escena" stroke-linecap="round" stroke-dasharray="1" pathLength="1" d="M-400 105Q0 235 400 105" stroke-width="14" />}
+  {
+    tratamiento === 'Invisalign' && (
+      <g class="anima:animate-colocar anima:en-escena" opacity="0.6">
+        {dientes.map(({ lugar, forma }) => <path transform={lugar} d={forma} fill="#8fa3e6" stroke="#8fa3e6" stroke-width="16" />)}
+      </g>
+    )
+  }
+  {
+    carillas &&
+      dientes.filter(({ i }) => i < 3).map(({ lugar, forma, i }) => (
+        <g transform={lugar}>
+          <path class="fill-white anima:animate-colocar anima:en-escena" style={`--desde:entry ${55 + i * 15}%;--hasta:entry ${100 + i * 15}%`} d={forma} />
+        </g>
+      ))
+  }
+  {
+    tratamiento === 'Limpieza dental' &&
+      dientes.map(({ lugar, x }) => (
+        <g transform={lugar}>
+          <path class:list={['fill-dorado', RETIRAR]} d={`M-34 ${x % 2 ? 6 : -8}q16 -22 34 -8t34 -4q6 26 -16 30t-30 0t-22 -18Z`} />
+        </g>
+      ))
+  }
+  {
+    tratamiento === 'Resinas' && (
+      <g transform={central.lugar}>
+        <path class="fill-noche" d="M-18 14q4 -22 22 -18t18 20t-20 18t-20 -20Z" />
+        <circle class="fill-niebla anima:animate-colocar anima:en-escena" cx="2" cy="16" r="25" />
+      </g>
+    )
+  }
+  {
+    tratamiento === 'Valoración' && (
+      <g class="anima:animate-revisar anima:en-escena" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round">
+        <circle cx={central.x} cy="60" r="56" class="fill-dorado/20" />
+        <path d={`M${central.x + 42} 102l44 44`} />
+      </g>
+    )
+  }
+</svg>

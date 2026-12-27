@@ -1,0 +1,17 @@
+---
+// Frase grande que se ilumina palabra por palabra al bajar.
+const { texto } = Astro.props as { texto: string };
+const palabras = texto.split(' ');
+---
+
+<section class="contenedor py-32 md:py-56">
+  <p class="[view-timeline:--frase] text-3xl leading-tight font-bold tracking-tight text-marino md:text-6xl md:leading-tight">
+    {
+      palabras.map((palabra, i) => (
+        <>
+          <span class="anima:animate-encender anima:en-escena" style={`--tiempo:--frase;--desde:cover ${20 + (i / palabras.length) * 30}%;--hasta:cover ${28 + (i / palabras.length) * 30}%`}>{palabra}</span>{' '}
+        </>
+      ))
+    }
+  </p>
+</section>

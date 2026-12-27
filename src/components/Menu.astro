@@ -12,7 +12,7 @@ const actual = Astro.url.pathname.replace(/\/?$/, '/');
 const marca = (href: string) => (actual === href ? 'page' : undefined);
 ---
 
-<header class="border-b border-marino/10 bg-white">
+<header class="sticky top-0 z-10 border-b border-marino/10 bg-white/85 backdrop-blur-lg">
   <div class="contenedor flex h-16 items-center justify-between">
     <a href="/" class="flex items-center gap-3">
       <Image src={logo} alt="" width={132} height={132} class="size-11 rounded-full" loading="eager" />

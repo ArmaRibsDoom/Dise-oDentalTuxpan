@@ -1,57 +1,57 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import TarjetaServicio from '../components/TarjetaServicio.astro';
+import Dientes from '../components/Dientes.astro';
+import Frase from '../components/Frase.astro';
 import Visitanos from '../components/Visitanos.astro';
-import recepcion from '../assets/recepcion.jpg';
 import congreso from '../assets/congreso.jpg';
-import { servicios } from '../data/servicios';
+import { fondos, servicios } from '../data/servicios';
 
 const destacados = servicios.filter((s) => s.destacado);
 ---
 
 <Base titulo="Ortodoncia y diseño de sonrisa" descripcion="Invisalign, brackets, carillas y diseño de sonrisa en Tuxpan, Veracruz. Agenda tu valoración en línea.">
-  <section class="bg-marino text-white">
-    <div class="contenedor grid items-center gap-6 pb-10 md:grid-cols-2 md:gap-12 md:py-14">
-      <div class="relative -mx-5 md:order-2 md:mx-0">
-        <Image
-          src={recepcion}
-          alt="Recepción del consultorio Diseño Dental con el logotipo en la pared"
-          class="aspect-square w-full object-cover object-bottom md:aspect-[4/5] md:rounded-2xl"
-          loading="eager"
-          fetchpriority="high"
-        />
-        <h1 class="absolute inset-x-5 bottom-0 translate-y-6 md:-left-10 md:right-auto md:bottom-10 md:translate-y-0">
-          <span class="franja bg-white text-3xl text-marino md:text-4xl">Ortodoncia</span>{' '}
-          <span class="franja bg-arena text-[5.2vw] text-marino md:text-2xl">y diseño de sonrisa</span>
-        </h1>
-      </div>
-      <div class="pt-6 md:pt-0">
-        <p class="text-xl leading-relaxed md:text-2xl">
-          Invisalign, brackets y carillas en Tuxpan. Primero revisamos tu caso y después elegimos juntos el tratamiento.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
+  <section class="bg-marino text-white [--desde:0px] [--hasta:75svh] [--tiempo:scroll(root)] fija:h-[180svh]">
+    <div class="flex flex-col justify-between gap-6 overflow-clip pt-8 pb-20 md:pt-12 md:pb-6 fija:sticky fija:top-16 fija:h-[calc(100svh-4rem)]">
+      <div class="contenedor text-center">
+        <h1 class="text-[clamp(2.5rem,min(7vw,10svh),5.5rem)] leading-[1.02] font-bold text-white">Ortodoncia y diseño de sonrisa</h1>
+        <p class="mt-5 text-lg md:text-2xl">Invisalign, brackets y carillas en Tuxpan.</p>
+        <div class="mt-7 flex flex-wrap justify-center gap-3">
           <a href="/agendar/" class="boton bg-arena text-marino hover:bg-white">Agenda tu valoración</a>
-          <a href="/servicios/" class="boton border-2 border-white/60 text-white hover:bg-white hover:text-marino">Ver servicios</a>
+          <a href="/servicios/" class="boton max-md:hidden border-2 border-white/60 text-white hover:bg-white hover:text-marino">Ver servicios</a>
         </div>
       </div>
+      <div class="text-dorado"><Dientes chuecos /></div>
     </div>
   </section>
 
-  <section class="contenedor py-14">
-    <h2 class="text-2xl font-bold">Tratamientos destacados</h2>
-    <ul class="mt-6 grid gap-4 sm:grid-cols-2">
-      {destacados.map(({ destacado, ...s }) => <TarjetaServicio {...s} />)}
+  <Frase texto="Primero revisamos tu caso y después elegimos juntos el tratamiento." />
+
+  <section>
+    <h2 class="contenedor pb-10 text-3xl font-bold md:text-5xl">Tratamientos destacados</h2>
+    <ul>
+      {
+        destacados.map((s, i) => (
+          <li class:list={['flex flex-col justify-between gap-10 overflow-clip rounded-t-[2rem] [--desde:entry_55%] [--hasta:entry_135%] [--tiempo:--panel] [view-timeline:--panel] fija:sticky fija:top-16 fija:h-[calc(100svh-4rem)] fija:not-last:mb-[45svh] pt-12 pb-24 md:pt-20 md:pb-14', fondos[i % fondos.length]]}>
+            <div class="contenedor text-center">
+              <h3 class="text-4xl font-bold tracking-tight text-inherit md:text-7xl">{s.nombre}</h3>
+              <p class="mx-auto mt-4 max-w-xl text-lg md:text-xl">{s.descripcion}</p>
+              <p class="mt-4 font-bold">{s.precio || 'Consultar precio'}</p>
+            </div>
+            <div><Dientes tratamiento={s.nombre} /></div>
+          </li>
+        ))
+      }
     </ul>
-    <a href="/servicios/" class="mt-6 inline-flex min-h-11 items-center font-semibold text-marino underline underline-offset-4">Todos los servicios y costos</a>
   </section>
 
-  <section class="bg-arena">
-    <div class="contenedor grid items-center gap-6 py-12 md:grid-cols-2 md:gap-12">
-      <Image src={congreso} alt="Parte del equipo de Diseño Dental durante su viaje a un congreso en Dubái" class="w-full rounded-2xl" />
-      <div>
-        <h2 class="text-2xl font-bold">Seguimos aprendiendo para atenderte mejor</h2>
-        <p class="mt-3">Asistimos a congresos y te explicamos cada tratamiento con palabras claras.</p>
+  <section class="contenedor py-20 text-center md:py-32">
+    <a href="/servicios/" class="boton bg-marino text-white hover:bg-noche">Todos los servicios y costos</a>
+    <div class="mt-20 grid items-center gap-8 text-left md:mt-32 md:grid-cols-2 md:gap-14">
+      <Image src={congreso} alt="Parte del equipo de Diseño Dental durante su viaje a un congreso en Dubái" class="crece w-full rounded-2xl" />
+      <div class="aparece">
+        <h2 class="text-3xl font-bold md:text-4xl">Seguimos aprendiendo para atenderte mejor</h2>
+        <p class="mt-4 text-lg">Asistimos a congresos y te explicamos cada tratamiento con palabras claras.</p>
         <a href="/nosotros/" class="mt-3 inline-flex min-h-11 items-center font-semibold text-marino underline underline-offset-4">Conoce al equipo</a>
       </div>
     </div>

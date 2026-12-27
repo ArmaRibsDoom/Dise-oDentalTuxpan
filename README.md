@@ -16,6 +16,8 @@ npm run check    # construye, revisa enlaces y lista los datos que faltan
 | Servicios y precios | `src/data/servicios.ts` |
 | Personas del equipo | `src/data/equipo.ts` |
 | Colores y tipografía | `src/styles/global.css` |
+| Dibujos de dientes de cada tratamiento | `src/components/Dientes.astro` |
+| Animaciones | final de `src/styles/global.css` |
 | Fotos y logo | `src/assets/` (reemplaza el archivo con el mismo nombre) |
 | Textos de una página | `src/pages/` |
 
