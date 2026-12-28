@@ -4,9 +4,9 @@ import logo from '../assets/logo.png';
 import { consultorio } from '../data/consultorio';
 
 const enlaces = [
-  { href: '/', texto: 'Inicio' },
-  { href: '/nosotros/', texto: 'Nosotros' },
-  { href: '/servicios/', texto: 'Servicios' },
+  { href: import.meta.env.BASE_URL, texto: 'Inicio' },
+  { href: `${import.meta.env.BASE_URL}nosotros/`, texto: 'Nosotros' },
+  { href: `${import.meta.env.BASE_URL}servicios/`, texto: 'Servicios' },
 ];
 const actual = Astro.url.pathname.replace(/\/?$/, '/');
 const marca = (href: string) => (actual === href ? 'page' : undefined);
@@ -14,7 +14,7 @@ const marca = (href: string) => (actual === href ? 'page' : undefined);
 
 <header class="sticky top-0 z-10 border-b border-marino/10 bg-white/85 backdrop-blur-lg">
   <div class="contenedor flex h-16 items-center justify-between">
-    <a href="/" class="flex items-center gap-3">
+    <a href={import.meta.env.BASE_URL} class="flex items-center gap-3">
       <Image src={logo} alt="" width={132} height={132} class="size-11 rounded-full" loading="eager" />
       <span class="leading-tight">
         <strong class="block text-marino">{consultorio.nombre}</strong>
@@ -33,7 +33,7 @@ const marca = (href: string) => (actual === href ? 'page' : undefined);
           </a>
         ))
       }
-      <a href="/agendar/" class="boton bg-marino text-white hover:bg-noche">Agendar cita</a>
+      <a href={`${import.meta.env.BASE_URL}agendar/`} class="boton bg-marino text-white hover:bg-noche">Agendar cita</a>
     </nav>
   </div>
 </header>
@@ -55,6 +55,6 @@ const marca = (href: string) => (actual === href ? 'page' : undefined);
         </a>
       ))
     }
-    <a href="/agendar/" aria-current={marca('/agendar/')} class="boton bg-marino px-4 text-sm text-white">Agendar</a>
+    <a href={`${import.meta.env.BASE_URL}agendar/`} aria-current={marca(`${import.meta.env.BASE_URL}agendar/`)} class="boton bg-marino px-4 text-sm text-white">Agendar</a>
   </div>
 </nav>

@@ -19,7 +19,7 @@ const { titulo, descripcion } = Astro.props;
     <title>{`${titulo} | ${consultorio.nombre} Tuxpan`}</title>
     <meta name="description" content={descripcion} />
     <meta name="theme-color" content="#292e66" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" href={`${import.meta.env.BASE_URL}favicon.png`} />
   </head>
   <body>
     <Menu />

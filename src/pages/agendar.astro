@@ -36,7 +36,7 @@ if (reservas) {
           )
         }
         <p class="mt-5 text-sm">
-          Al agendar aceptas nuestro <a href="/privacidad/" class="font-semibold underline underline-offset-4">aviso de privacidad</a>.
+          Al agendar aceptas nuestro <a href={`${import.meta.env.BASE_URL}privacidad/`} class="font-semibold underline underline-offset-4">aviso de privacidad</a>.
         </p>
       </div>
       {/* Calendario dibujado, sin fechas para no sugerir horarios reales. Con `reservas` lo sustituye el de Google. */}

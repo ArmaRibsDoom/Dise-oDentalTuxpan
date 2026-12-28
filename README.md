@@ -33,11 +33,10 @@ Hazlo con la cuenta de Google del consultorio, desde una computadora:
 Mientras esté vacío, la página de citas manda a WhatsApp o, si tampoco hay, a Instagram.
 
 ## Publicar gratis
-1. Sube esta carpeta a un repositorio de GitHub.
-2. En Cloudflare, crea un proyecto de Pages y conéctalo a ese repositorio.
-3. Comando de construcción: `npm run build`. Carpeta de salida: `dist`. Variable `NODE_VERSION`: `24`.
+El sitio se publica solo en GitHub Pages con cada cambio que subas a `main` (`.github/workflows/pages.yml`):
+https://armaribsdoom.github.io/Dise-oDentalTuxpan/
 
-Cada cambio que subas a GitHub se publica solo.
+Una sola vez, en GitHub: **Settings > Pages > Source: GitHub Actions**. Con la cuenta gratuita, el repositorio debe ser público.
 
 ## Antes de publicar
 - Llena lo que `npm run check` marque como pendiente y los nombres en `equipo.ts`.

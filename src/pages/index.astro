@@ -17,8 +17,8 @@ const destacados = servicios.filter((s) => s.destacado);
         <h1 class="text-[clamp(2.5rem,min(7vw,10svh),5.5rem)] leading-[1.02] font-bold text-white">Ortodoncia y diseño de sonrisa</h1>
         <p class="mt-5 text-lg md:text-2xl">Invisalign, brackets y carillas en Tuxpan.</p>
         <div class="mt-7 flex flex-wrap justify-center gap-3">
-          <a href="/agendar/" class="boton bg-arena text-marino hover:bg-white">Agenda tu valoración</a>
-          <a href="/servicios/" class="boton max-md:hidden border-2 border-white/60 text-white hover:bg-white hover:text-marino">Ver servicios</a>
+          <a href={`${import.meta.env.BASE_URL}agendar/`} class="boton bg-arena text-marino hover:bg-white">Agenda tu valoración</a>
+          <a href={`${import.meta.env.BASE_URL}servicios/`} class="boton max-md:hidden border-2 border-white/60 text-white hover:bg-white hover:text-marino">Ver servicios</a>
         </div>
       </div>
       <div class="text-dorado"><Dientes chuecos /></div>
@@ -46,13 +46,13 @@ const destacados = servicios.filter((s) => s.destacado);
   </section>
 
   <section class="contenedor py-20 text-center md:py-32">
-    <a href="/servicios/" class="boton bg-marino text-white hover:bg-noche">Todos los servicios y costos</a>
+    <a href={`${import.meta.env.BASE_URL}servicios/`} class="boton bg-marino text-white hover:bg-noche">Todos los servicios y costos</a>
     <div class="mt-20 grid items-center gap-8 text-left md:mt-32 md:grid-cols-2 md:gap-14">
       <Image src={congreso} alt="Parte del equipo de Diseño Dental durante su viaje a un congreso en Dubái" class="crece w-full max-md:anima:[animation-range:cover_12%_cover_48%] rounded-2xl" />
       <div class="aparece">
         <h2 class="text-3xl font-bold md:text-4xl">Seguimos aprendiendo para atenderte mejor</h2>
         <p class="mt-4 text-lg">Asistimos a congresos y te explicamos cada tratamiento con palabras claras.</p>
-        <a href="/nosotros/" class="mt-3 inline-flex min-h-11 items-center font-semibold text-marino underline underline-offset-4">Conoce al equipo</a>
+        <a href={`${import.meta.env.BASE_URL}nosotros/`} class="mt-3 inline-flex min-h-11 items-center font-semibold text-marino underline underline-offset-4">Conoce al equipo</a>
       </div>
     </div>
   </section>
