@@ -27,7 +27,7 @@
   }
   @keyframes trazar {
     from {
-      stroke-dashoffset: 1;
+      stroke-dashoffset: var(--oculto, 1); /* parte del trazo sin dibujar al empezar */
     }
   }
   @keyframes colocar {

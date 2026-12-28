@@ -14,8 +14,8 @@ const { direccion, ciudad, mapa, horarios, instagram } = consultorio;
           <dl class="mt-4 max-w-sm">
             {horarios.map((h) => (
               <div class="flex justify-between gap-4 border-b border-marino/10 py-2">
-                <dt>{h.dias}</dt>
-                <dd class="font-semibold text-marino">{h.horas}</dd>
+                <dt class="shrink-0">{h.dias}</dt>
+                <dd class="text-right font-semibold text-marino">{h.horas}</dd>
               </div>
             ))}
           </dl>

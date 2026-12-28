@@ -52,6 +52,12 @@ export const servicios = [
     precio: '',
     destacado: false,
   },
+  {
+    nombre: 'Blanqueamiento dental',
+    descripcion: 'Aclara el tono de los dientes. En la valoración vemos si es adecuado para ti.',
+    precio: '',
+    destacado: false,
+  },
 ];
 
 // Colores que se alternan en los fondos de los servicios. En los oscuros el dibujo va en dorado para que se vea sobre los dientes.

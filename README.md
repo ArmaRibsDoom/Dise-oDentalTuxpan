@@ -40,5 +40,4 @@ Una sola vez, en GitHub: **Settings > Pages > Source: GitHub Actions**. Con la c
 
 ## Antes de publicar
 - Llena lo que `npm run check` marque como pendiente y los nombres en `equipo.ts`.
-- Cambia las fotos: las actuales son capturas pequeñas de Instagram.
 - Que el consultorio revise los servicios y el aviso de privacidad, que es un borrador.

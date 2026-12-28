@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import TarjetaServicio from '../components/TarjetaServicio.astro';
+import escaner from '../assets/escaner.jpg';
 import { fondos, servicios } from '../data/servicios';
 ---
 
@@ -11,6 +13,13 @@ import { fondos, servicios } from '../data/servicios';
     <ul class="mt-10 grid gap-5 text-left md:mt-14 md:grid-cols-2">
       {/* Recorre un color cada cuatro para que las columnas no repitan. */}
       {servicios.map(({ destacado, ...s }, i) => <TarjetaServicio {...s} fondo={fondos[(i + Math.floor(i / 4)) % fondos.length]} />)}
+      <li class="crece relative min-h-96 overflow-clip rounded-[2rem]">
+        <Image src={escaner} alt="Escáner intraoral iTero junto al sillón dental" class="absolute inset-0 size-full object-cover" />
+        <div class="absolute inset-x-0 bottom-0 bg-noche/85 p-6 text-center text-white">
+          <h2 class="text-2xl font-bold text-inherit">Escáner intraoral iTero™</h2>
+          <p class="mt-1">Vemos tus dientes en 3D durante la valoración.</p>
+        </div>
+      </li>
     </ul>
     <div class="aparece mt-20">
       <h2 class="text-3xl font-bold">¿No sabes cuál necesitas?</h2>

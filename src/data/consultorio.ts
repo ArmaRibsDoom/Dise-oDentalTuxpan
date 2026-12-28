@@ -6,14 +6,17 @@ export const consultorio = {
   ciudad: 'Tuxpan, Veracruz',
   instagram: 'https://www.instagram.com/disenodentaltuxpan/',
 
-  // PENDIENTE. Solo números, con 52 al inicio: '527831234567'
-  whatsapp: '',
-  // PENDIENTE. Calle, número y colonia
-  direccion: '',
-  // PENDIENTE. Enlace de "Compartir" en Google Maps
-  mapa: '',
-  // PENDIENTE. Ejemplo: [{ dias: 'Lunes a viernes', horas: '9:00 a 18:00' }]
-  horarios: [] as { dias: string; horas: string }[],
+  // Solo números, con 52 al inicio
+  whatsapp: '527831350394',
+  // Calle, número y colonia
+  direccion: 'Galeana #5 A, Zona Centro',
+  // Enlace de Google Maps
+  mapa: 'https://www.google.com/maps/search/?api=1&query=Galeana%205%20A%2C%20Zona%20Centro%2C%20Tuxpan%20de%20Rodr%C3%ADguez%20Cano%2C%20Veracruz',
+  horarios: [
+    { dias: 'Lunes a viernes', horas: '10:00 a 14:00 y 16:00 a 20:00' },
+    { dias: 'Sábado', horas: '10:00 a 15:00' },
+    { dias: 'Domingo', horas: 'Cerrado' },
+  ],
   // PENDIENTE. Nombre y correo de quien responde por los datos personales (aviso de privacidad)
   responsable: '',
   correo: '',

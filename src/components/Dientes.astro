@@ -77,6 +77,14 @@ const carillas = tratamiento === 'Carillas';
       ))
   }
   {
+    tratamiento === 'Blanqueamiento dental' &&
+      dientes.map(({ lugar, forma }) => (
+        <g transform={lugar}>
+          <path class:list={['fill-arena', RETIRAR]} d={forma} />
+        </g>
+      ))
+  }
+  {
     tratamiento === 'Resinas' && (
       <g transform={central.lugar}>
         <path class="fill-noche" d="M-18 14q4 -22 22 -18t18 20t-20 18t-20 -20Z" />
