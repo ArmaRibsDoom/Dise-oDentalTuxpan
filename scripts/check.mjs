@@ -14,8 +14,7 @@ for (const pagina of paginas) {
 }
 
 const { reservas, whatsapp } = consultorio;
-if (reservas && !reservas.startsWith('https://calendar.google.com/calendar/appointments/'))
-  errores.push('reservas: usa el enlace largo de calendar.google.com, no el corto (el corto no se puede incrustar)');
+if (reservas && !reservas.startsWith('https://')) errores.push('reservas: debe ser un enlace que empiece con https://');
 if (whatsapp && !/^52\d{10}$/.test(whatsapp)) errores.push('whatsapp: debe ser 52 más 10 dígitos, sin espacios');
 
 const pendientes = [

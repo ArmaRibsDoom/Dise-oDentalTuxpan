@@ -4,60 +4,38 @@ import Visitanos from '../components/Visitanos.astro';
 import { consultorio, enlaceWhatsapp } from '../data/consultorio';
 
 const { reservas, instagram } = consultorio;
-let incrustado = '';
-if (reservas) {
-  const url = new URL(reservas);
-  url.searchParams.set('gv', 'true'); // Google solo permite incrustar la página con gv=true
-  incrustado = url.href;
-}
 ---
 
 <Base titulo="Agendar cita" descripcion="Elige día y hora para tu valoración en Diseño Dental, Tuxpan.">
   <section class="bg-marino text-white">
-    <div class:list={['contenedor py-14 md:py-20', !reservas && 'grid items-center gap-12 md:grid-cols-2']}>
+    <div class="contenedor grid items-center gap-12 py-14 md:grid-cols-2 md:py-20">
       <div>
         <h1 class="text-5xl leading-[1.02] font-bold text-white md:text-7xl">Agenda tu cita</h1>
-        {
-          reservas ? (
-            <>
-              <p class="mt-5 max-w-2xl text-lg md:text-xl">Elige un horario disponible y deja tus datos. Google te enviará la confirmación por correo.</p>
-              <a href={reservas} target="_blank" rel="noopener" class="mt-2 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
-                ¿No ves los horarios? Ábrelos en otra pestaña
-              </a>
-              <iframe src={incrustado} title="Horarios disponibles para agendar" class="mt-4 h-[720px] w-full rounded-2xl bg-white" />
-            </>
-          ) : (
-            <>
-              <p class="mt-5 text-lg md:text-xl">Mándanos un mensaje con el día que prefieres y te confirmamos el horario.</p>
-              <a href={enlaceWhatsapp || instagram} class="boton mt-7 bg-arena text-marino hover:bg-white">
-                {enlaceWhatsapp ? 'Agendar por WhatsApp' : 'Agendar por Instagram'}
-              </a>
-            </>
-          )
-        }
+        <p class="mt-5 text-lg md:text-xl">
+          {reservas ? 'Elige día y hora en nuestra agenda en línea.' : 'Mándanos un mensaje con el día que prefieres y te confirmamos el horario.'}
+        </p>
+        <a href={reservas || enlaceWhatsapp || instagram} class="boton mt-7 bg-arena text-marino hover:bg-white">
+          {reservas ? 'Ver horarios y agendar' : enlaceWhatsapp ? 'Agendar por WhatsApp' : 'Agendar por Instagram'}
+        </a>
         <p class="mt-5 text-sm">
           Al agendar aceptas nuestro <a href={`${import.meta.env.BASE_URL}privacidad/`} class="font-semibold underline underline-offset-4">aviso de privacidad</a>.
         </p>
       </div>
-      {/* Calendario dibujado, sin fechas para no sugerir horarios reales. Con `reservas` lo sustituye el de Google. */}
-      {
-        !reservas && (
-          <svg viewBox="0 0 400 330" class="w-full" aria-hidden="true">
-            {Array.from({ length: 30 }, (_, i) => (
-              <rect
-                x={8 + (i % 6) * 66}
-                y={8 + Math.floor(i / 6) * 66}
-                width="54"
-                height="54"
-                rx="14"
-                class:list={[i === 15 ? 'fill-arena' : 'fill-white/12', 'motion-safe:animate-[aparecer_.6s_ease-out_both]']}
-                style={`animation-delay:${((i % 6) + Math.floor(i / 6)) * 60}ms`}
-              />
-            ))}
-            <path pathLength="1" d="M221 167l11 12l22 -25" class="fill-none stroke-marino motion-safe:animate-[trazar_.5s_1.2s_ease-out_both]" stroke-width="7" stroke-dasharray="1" />
-          </svg>
-        )
-      }
+      {/* Calendario dibujado, sin fechas para no sugerir horarios reales. */}
+      <svg viewBox="0 0 400 330" class="w-full" aria-hidden="true">
+        {Array.from({ length: 30 }, (_, i) => (
+          <rect
+            x={8 + (i % 6) * 66}
+            y={8 + Math.floor(i / 6) * 66}
+            width="54"
+            height="54"
+            rx="14"
+            class:list={[i === 15 ? 'fill-arena' : 'fill-white/12', 'motion-safe:animate-[aparecer_.6s_ease-out_both]']}
+            style={`animation-delay:${((i % 6) + Math.floor(i / 6)) * 60}ms`}
+          />
+        ))}
+        <path pathLength="1" d="M221 167l11 12l22 -25" class="fill-none stroke-marino motion-safe:animate-[trazar_.5s_1.2s_ease-out_both]" stroke-width="7" stroke-dasharray="1" />
+      </svg>
     </div>
   </section>
   <Visitanos />

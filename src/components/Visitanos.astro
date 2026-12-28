@@ -1,13 +1,13 @@
 ---
-import { consultorio, enlaceWhatsapp } from '../data/consultorio';
-const { direccion, ciudad, mapa, horarios, instagram } = consultorio;
+import { consultorio, domicilio, enlaceWhatsapp } from '../data/consultorio';
+const { mapa, horarios, instagram } = consultorio;
 ---
 
 <section class="contenedor aparece py-16 md:py-24">
   <h2 class="text-3xl font-bold">Visítanos</h2>
   <div class="mt-5 grid gap-6 md:grid-cols-2">
     <div>
-      <p class="text-lg">{direccion ? `${direccion}, ${ciudad}` : ciudad}</p>
+      <p class="text-lg">{domicilio}</p>
       {mapa && <a href={mapa} class="mt-2 inline-flex min-h-11 items-center font-semibold text-marino underline underline-offset-4">Cómo llegar</a>}
       {
         horarios.length > 0 && (

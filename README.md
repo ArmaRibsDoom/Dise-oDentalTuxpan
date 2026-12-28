@@ -21,16 +21,8 @@ npm run check    # construye, revisa enlaces y lista los datos que faltan
 | Fotos y logo | `src/assets/` (reemplaza el archivo con el mismo nombre) |
 | Textos de una página | `src/pages/` |
 
-## Conectar Google Calendar
-Hazlo con la cuenta de Google del consultorio, desde una computadora:
-
-1. En [Google Calendar](https://calendar.google.com): **Crear > Agenda de citas**.
-2. Pon duración, días y horarios disponibles, y guarda.
-3. Abre la agenda, elige **Compartir** y la opción para insertarla en un sitio web.
-4. Del código que te da, copia solo la dirección que empieza con `https://calendar.google.com/calendar/appointments/schedules/`. El enlace corto `calendar.app.google` no sirve para incrustar.
-5. Pégala en `reservas` dentro de `src/data/consultorio.ts`.
-
-Mientras esté vacío, la página de citas manda a WhatsApp o, si tampoco hay, a Instagram.
+## Agenda en línea
+El botón de Agendar abre la agenda de Dentalink del consultorio. El enlace está en `reservas`, dentro de `src/data/consultorio.ts`; si lo dejas vacío, la página manda a WhatsApp.
 
 ## Publicar gratis
 El sitio se publica solo en GitHub Pages con cada cambio que subas a `main` (`.github/workflows/pages.yml`):

@@ -4,14 +4,15 @@ import Base from '../layouts/Base.astro';
 import Frase from '../components/Frase.astro';
 import LogoDibujado from '../components/LogoDibujado.astro';
 import consulta from '../assets/consulta.jpg';
-import consultorio from '../assets/consultorio.jpg';
+import sala from '../assets/consultorio.jpg';
 import recepcion from '../assets/recepcion.jpg';
 import sillon from '../assets/sillon.jpg';
+import { consultorio } from '../data/consultorio';
 import { equipo } from '../data/equipo';
 
 const espacios = [
   { foto: recepcion, nombre: 'Recepción' },
-  { foto: consultorio, nombre: 'Consultorio' },
+  { foto: sala, nombre: 'Consultorio' },
   { foto: consulta, nombre: 'Área de valoración' },
 ];
 ---
@@ -23,7 +24,13 @@ const espacios = [
         <h1 class="text-[clamp(2.5rem,min(7vw,10svh),5.5rem)] leading-[1.02] font-bold text-white">Quiénes somos</h1>
         <p class="mx-auto mt-5 max-w-2xl text-lg md:text-2xl">Somos un consultorio de odontología estética y ortodoncia en Tuxpan, Veracruz.</p>
       </div>
-      <LogoDibujado class="h-[44svh] min-h-0 max-w-full" />
+      <div class="contenedor text-center">
+        <LogoDibujado class="mx-auto h-[min(34svh,100vw-170px)] max-w-full md:h-[36svh]" />
+        <p class="mt-4 anima:animate-aparecer anima:en-escena [--desde:calc(var(--fin)*0.6)] [--hasta:calc(var(--fin)*0.95)]">
+          <strong class="block text-2xl font-bold md:text-3xl">{consultorio.nombre}</strong>
+          <span class="mt-1 block text-lg text-arena md:text-xl">{consultorio.eslogan}</span>
+        </p>
+      </div>
     </div>
   </section>
 

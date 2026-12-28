@@ -3,6 +3,7 @@
 export const consultorio = {
   nombre: 'Diseño Dental',
   lema: 'Estética & Ortodoncia',
+  eslogan: 'El arte detrás de tu sonrisa',
   ciudad: 'Tuxpan, Veracruz',
   instagram: 'https://www.instagram.com/disenodentaltuxpan/',
 
@@ -21,10 +22,11 @@ export const consultorio = {
   responsable: '',
   correo: '',
 
-  // PENDIENTE. Página de reservas de Google Calendar. El README explica cómo obtenerla.
-  // Empieza con https://calendar.google.com/calendar/appointments/schedules/
-  reservas: '',
+  // Agenda en línea del consultorio (Dentalink). Si queda en '', se agenda por WhatsApp.
+  reservas: 'https://ff.healthatom.io/5IVPMd',
 };
+
+export const domicilio = [consultorio.direccion, consultorio.ciudad].filter(Boolean).join(', ');
 
 export const enlaceWhatsapp = consultorio.whatsapp
   ? `https://wa.me/${consultorio.whatsapp}?text=${encodeURIComponent('Hola, tengo una duda sobre sus servicios.')}`
