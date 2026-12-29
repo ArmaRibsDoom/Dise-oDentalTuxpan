@@ -6,10 +6,9 @@ import escaner from '../assets/escaner.jpg';
 import { fondos, servicios } from '../data/servicios';
 ---
 
-<Base titulo="Servicios y costos" descripcion="Servicios dentales y costos de Diseño Dental en Tuxpan: Invisalign, brackets, carillas, limpieza y más.">
+<Base titulo="Servicios" descripcion="Servicios dentales de Diseño Dental en Tuxpan: Invisalign, brackets, carillas, limpieza y más.">
   <section class="contenedor py-14 text-center md:py-20">
-    <h1 class="text-4xl font-bold md:text-6xl">Servicios y costos</h1>
-    <p class="mx-auto mt-4 max-w-2xl text-lg">El costo final depende de tu caso y se confirma en la valoración.</p>
+    <h1 class="text-4xl font-bold md:text-6xl">Servicios</h1>
     <ul class="mt-10 grid gap-5 text-left md:mt-14 md:grid-cols-2">
       {/* Recorre un color cada cuatro para que las columnas no repitan. */}
       {servicios.map(({ destacado, ...s }, i) => <TarjetaServicio {...s} fondo={fondos[(i + Math.floor(i / 4)) % fondos.length]} />)}

@@ -13,7 +13,7 @@ npm run check    # construye, revisa enlaces y lista los datos que faltan
 | Quiero cambiar | Archivo |
 |---|---|
 | Teléfono, dirección, horarios, enlace de citas | `src/data/consultorio.ts` |
-| Servicios y precios | `src/data/servicios.ts` |
+| Servicios | `src/data/servicios.ts` |
 | Personas del equipo | `src/data/equipo.ts` |
 | Colores y tipografía | `src/styles/global.css` |
 | Dibujos de dientes de cada tratamiento | `src/components/Dientes.astro` |

@@ -2,14 +2,13 @@
 import type { servicios } from '../data/servicios';
 import Dientes from './Dientes.astro';
 type Props = Omit<(typeof servicios)[number], 'destacado'> & { fondo: string };
-const { nombre, descripcion, precio, fondo } = Astro.props;
+const { nombre, descripcion, fondo } = Astro.props;
 ---
 
 <li class:list={['crece flex flex-col justify-between gap-8 overflow-clip rounded-[2rem] pt-10 [--desde:entry_100%] [--hasta:cover_60%] [--inicio:90%] [--tiempo:--panel] [view-timeline:--panel]', fondo]}>
   <div class="px-6 text-center">
     <h2 class="text-3xl font-bold text-inherit md:text-4xl">{nombre}</h2>
     <p class="mx-auto mt-3 max-w-sm text-lg">{descripcion}</p>
-    <p class="mt-3 font-bold">{precio || 'Consultar precio'}</p>
   </div>
   <Dientes tratamiento={nombre} cerca />
 </li>

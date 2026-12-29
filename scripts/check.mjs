@@ -1,7 +1,6 @@
 // Revisa el sitio ya construido: enlaces internos, formato de los datos y qué falta por llenar.
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { consultorio } from '../src/data/consultorio.ts';
-import { servicios } from '../src/data/servicios.ts';
 
 const errores = [];
 const paginas = globSync('dist/**/*.html');
@@ -19,7 +18,6 @@ if (whatsapp && !/^52\d{10}$/.test(whatsapp)) errores.push('whatsapp: debe ser 5
 
 const pendientes = [
   ...Object.entries(consultorio).filter(([, v]) => v.length === 0).map(([k]) => k),
-  ...servicios.filter((s) => !s.precio).map((s) => `precio de ${s.nombre}`),
 ];
 if (pendientes.length) console.log(`Pendiente por llenar: ${pendientes.join(', ')}`);
 
