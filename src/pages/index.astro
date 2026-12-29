@@ -3,29 +3,43 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Dientes from '../components/Dientes.astro';
 import Frase from '../components/Frase.astro';
+import LogoDibujado from '../components/LogoDibujado.astro';
 import Visitanos from '../components/Visitanos.astro';
 import congreso from '../assets/congreso.jpg';
 import escaner from '../assets/escaner.jpg';
 import premio from '../assets/premio.jpg';
+import { consultorio } from '../data/consultorio';
 import { fondos, servicios } from '../data/servicios';
 
 const destacados = servicios.filter((s) => s.destacado);
 ---
 
 <Base titulo="Ortodoncia y diseño de sonrisa" descripcion="Invisalign, brackets, carillas y diseño de sonrisa en Tuxpan, Veracruz. Agenda tu valoración en línea.">
-  <section class="bg-marino text-white [--desde:0px] [--hasta:75svh] [--tiempo:scroll(root)] fija:h-[180svh]">
+  {/* Presentación al cargar: se dibuja el logo, se asoman los dientes y el logo cede su lugar al título. */}
+  <section id="portada" class="bg-marino text-white [--desde:0px] [--hasta:75svh] [--tiempo:scroll(root)] fija:h-[180svh]">
     <div class="flex flex-col justify-evenly gap-6 overflow-clip pt-8 pb-20 md:pt-12 md:pb-6 fija:sticky fija:top-16 fija:h-[calc(100svh-4rem)]">
-      <div class="contenedor text-center">
-        <h1 class="text-[clamp(2.5rem,min(7vw,10svh),5.5rem)] leading-[1.02] font-bold text-white">Ortodoncia y diseño de sonrisa</h1>
-        <p class="mt-5 text-lg md:text-2xl">Invisalign, brackets y carillas en Tuxpan.</p>
-        <div class="mt-7 flex flex-wrap justify-center gap-3">
-          <a href={`${import.meta.env.BASE_URL}agendar/`} class="boton bg-arena text-marino hover:bg-white">Agenda tu valoración</a>
-          <a href={`${import.meta.env.BASE_URL}servicios/`} class="boton max-md:hidden border-2 border-white/60 text-white hover:bg-white hover:text-marino">Ver servicios</a>
+      <div class="contenedor relative text-center">
+        <div class="motion-safe:animate-[aparecer_.7s_3.4s_ease-out_both]">
+          <h1 class="text-[clamp(2.5rem,min(7vw,10svh),5.5rem)] leading-[1.02] font-bold text-white">Ortodoncia y diseño de sonrisa</h1>
+          <p class="mt-5 text-lg md:text-2xl">Invisalign, brackets y carillas en Tuxpan.</p>
+          <div class="mt-7 flex flex-wrap justify-center gap-3">
+            <a href={`${import.meta.env.BASE_URL}agendar/`} class="boton bg-arena text-marino hover:bg-white">Agenda tu valoración</a>
+            <a href={`${import.meta.env.BASE_URL}servicios/`} class="boton max-md:hidden border-2 border-white/60 text-white hover:bg-white hover:text-marino">Ver servicios</a>
+          </div>
+        </div>
+        <div class="absolute inset-x-0 -top-6 bottom-0 flex flex-col items-center justify-center gap-4 motion-safe:animate-[despedir_.5s_3s_ease-in_both] motion-reduce:hidden" aria-hidden="true">
+          <LogoDibujado solo class="min-h-0 flex-1" />
+          <p class="text-2xl font-bold text-arena motion-safe:animate-[aparecer_.6s_1.6s_ease-out_both] md:text-4xl">{consultorio.eslogan}</p>
         </div>
       </div>
       <div class="text-dorado"><Dientes chuecos /></div>
     </div>
   </section>
+  <script is:inline>
+    // Al volver a Inicio desde otra página del sitio, la presentación no se repite.
+    if (document.referrer.startsWith(location.origin + '/'))
+      document.getElementById('portada').getAnimations({ subtree: true }).forEach((a) => a.timeline === document.timeline && a.finish());
+  </script>
 
   <Frase texto="Primero revisamos tu caso y después elegimos juntos el tratamiento." />
 

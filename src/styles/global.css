@@ -58,6 +58,19 @@
       transform: translateY(40px);
     }
   }
+  @keyframes asomar {
+    from {
+      opacity: 0;
+      translate: 0 120px;
+    }
+  }
+  @keyframes despedir {
+    to {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-30px);
+    }
+  }
   @keyframes crecer {
     from {
       transform: scale(0.8);

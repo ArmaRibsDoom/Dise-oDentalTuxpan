@@ -28,14 +28,17 @@ const trazos = [
     forma: 'M 686 168 C 658 172 630 181 603 195 C 570 211 549 229 555 235 C 560 239 579 237 651 221 C 744 201 799 235 820 326 C 835 391 832 484 810 616 C 809 624 808 632 808 632 C 809 632 831 625 850 618 C 864 612 864 612 865 609 C 869 589 877 540 879 511 C 883 469 885 413 882 380 C 873 252 833 186 756 169 C 742 166 704 165 686 168M 639 582 C 635 587 630 606 625 638 C 623 645 621 655 620 659 C 618 672 617 671 639 668 C 651 667 651 667 651 660 C 650 656 649 641 648 626 C 648 611 646 596 646 592 C 644 581 642 578 639 582M 843 661 C 831 666 809 676 801 678 C 800 679 798 684 795 691 C 776 744 759 782 742 808 C 721 842 698 857 683 848 C 670 839 662 810 658 745 C 657 734 656 725 656 724 C 655 724 652 724 648 725 C 642 727 619 731 613 733 C 610 733 609 750 610 785 C 612 861 633 902 672 910 C 715 917 759 882 799 807 C 817 773 845 697 853 660 C 854 656 854 656 843 661',
   },
 ];
+// solo: se dibuja al cargar la página, sin esperar al scroll.
+const { solo = false, ...resto } = Astro.props;
+const alCargar = (id: string) => (id === 'arco' ? 'motion-safe:animate-[trazar_.9s_1s_ease-out_both]' : 'motion-safe:animate-[trazar_1.1s_.2s_ease-in-out_both] [--oculto:0.5]');
 ---
 
-<svg viewBox="130 150 895 780" aria-hidden="true" {...Astro.props}>
+<svg viewBox="130 150 895 780" aria-hidden="true" {...resto}>
   {
     trazos.map((t) => (
       <>
         <mask id={`logo-${t.id}`} maskUnits="userSpaceOnUse" x="100" y="120" width="960" height="840">
-          <path d={t.guia} pathLength="1" stroke="#fff" stroke-width={t.ancho} stroke-dasharray="1" class:list={['fill-none anima:animate-trazar anima:en-escena', t.rango]} />
+          <path d={t.guia} pathLength="1" stroke="#fff" stroke-width={t.ancho} stroke-dasharray="1" class:list={['fill-none', solo ? alCargar(t.id) : ['anima:animate-trazar anima:en-escena', t.rango]]} />
         </mask>
         <path d={t.forma} class={t.color} mask={`url(#logo-${t.id})`} />
       </>

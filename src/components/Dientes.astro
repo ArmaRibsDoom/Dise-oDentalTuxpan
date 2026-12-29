@@ -38,11 +38,11 @@ const carillas = tratamiento === 'Carillas';
 ---
 
 <svg viewBox={cerca ? '-210 -40 420 230' : '-500 -60 1000 250'}
-  class:list={['block', cerca ? 'w-full' : 'relative left-1/2 w-[max(44rem,min(100%,115svh))] max-w-none -translate-x-1/2']}
+  class:list={['block', cerca ? 'w-full' : 'relative left-1/2 w-[max(44rem,min(100%,115svh))] max-w-none -translate-x-1/2', chuecos && 'overflow-visible']}
   aria-hidden="true">
   {
-    dientes.map(({ lugar, forma, d }, n) => (
-      <g transform={lugar}>
+    dientes.map(({ lugar, forma, d, i }, n) => (
+      <g transform={lugar} class={chuecos ? 'motion-safe:animate-[asomar_.6s_ease-out_both]' : undefined} style={chuecos ? `animation-delay:${1.2 + i * 0.12}s` : undefined}>
         {tratamiento === 'Extracciones' && n === 1 && <path d={forma} fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="8 8" />}
         <g class:list={[chuecos && 'anima:animate-alinear anima:en-escena', tratamiento === 'Extracciones' && n === 1 && RETIRAR, tratamiento === 'Extracciones' && n === 1 && 'translate-y-[110px]']} style={chuecos ? `--x:${d[0]}px;--y:${d[1]}px;--g:${d[2]}deg` : undefined}>
           <path d={forma} class={carillas ? 'fill-dorado' : 'fill-white'} />
